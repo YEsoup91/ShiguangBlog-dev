@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}拾光博客{% endblock %}</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brand" href="{{ url_for('index') }}">
+        <span class="brand-mark">拾</span>
+        <span>
+          <strong>拾光博客</strong>
+          <small>ShiguangBlog</small>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="{{ url_for('index') }}">首页</a>
+        {% if current_user %}
+          {% if current_user.role == 'author' %}
+            <a href="{{ url_for('author_articles') }}">文章管理</a>
+          {% elif current_user.role == 'admin' %}
+            <a href="{{ url_for('admin_comments') }}">评论审核</a>
+          {% endif %}
+          <span class="user-chip">{{ current_user.display_name }}</span>
+          <form class="inline-form" method="post" action="{{ url_for('logout') }}">
+            <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+            <button class="link-button" type="submit">退出</button>
+          </form>
+        {% else %}
+          <a class="button button-small" href="{{ url_for('login') }}">后台登录</a>
+        {% endif %}
+      </nav>
+    </header>
+
+    <main class="site-main">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="flash-list" aria-live="polite">
+            {% for category, message in messages %}
+              <div class="flash flash-{{ category }}">{{ message }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      <p>拾光博客 · 记录学习与生活的个人博客系统</p>
+      <p>课程实验作品 · 钟木林森 · 学号 2024214358</p>
+      <p><a href="https://github.com/YEsoup91/ShiguangBlog-dev">GitHub 仓库</a></p>
+    </footer>
+  </div>
+</body>
+</html>
