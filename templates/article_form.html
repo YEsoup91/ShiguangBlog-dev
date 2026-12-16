@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}{% if article_id %}编辑文章{% else %}新建文章{% endif %} · 拾光博客{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">AUTHOR STUDIO</p>
+    <h1>{% if article_id %}编辑文章{% else %}新建文章{% endif %}</h1>
+    {% if status %}
+      <p class="lead">当前状态：
+        <span class="badge badge-{{ status }}">{{ ARTICLE_STATUS_LABELS.get(status, status) }}</span>
+      </p>
+    {% else %}
+      <p class="lead">新文章会先保存为草稿，随后可在文章管理页发布。</p>
+    {% endif %}
+  </div>
+  <a class="text-link" href="{{ url_for('author_articles') }}">← 返回文章管理</a>
+</section>
+
+<section class="form-card">
+  <form method="post"
+        action="{% if article_id %}{{ url_for('author_article_edit', article_id=article_id) }}{% else %}{{ url_for('author_article_new') }}{% endif %}">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <div class="form-field">
+      <label for="title">标题</label>
+      <input id="title" name="title" type="text" maxlength="100"
+             value="{{ form.get('title', '') }}" placeholder="给文章起个标题" required>
+    </div>
+    <div class="form-field">
+      <label for="summary">摘要 <span class="muted">（可选，最多 200 字）</span></label>
+      <textarea id="summary" name="summary" rows="2" maxlength="200"
+                placeholder="用一两句话介绍这篇文章">{{ form.get('summary', '') }}</textarea>
+    </div>
+    <div class="form-row two">
+      <div class="form-field">
+        <label for="category_id">分类</label>
+        <select id="category_id" name="category_id">
+          <option value="">未分类</option>
+          {% for category in categories %}
+            <option value="{{ category.id }}"
+              {% if (form.get('category_id', '')|string) == (category.id|string) %}selected{% endif %}>
+              {{ category.name }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="tags">标签</label>
+        <input id="tags" name="tags" type="text" value="{{ form.get('tags', '') }}"
+               placeholder="用逗号分隔，例如：Flask，SQLite，课程实验">
+        <p class="form-hint">最多 5 个，每个标签不超过 20 个字符。</p>
+      </div>
+    </div>
+    <div class="form-field">
+      <label for="content">正文</label>
+      <textarea id="content" name="content" rows="16"
+                placeholder="写下正文内容……" required>{{ form.get('content', '') }}</textarea>
+    </div>
+    <div class="action-row">
+      <button class="button" type="submit">{% if article_id %}保存修改{% else %}保存草稿{% endif %}</button>
+      <a class="text-link" href="{{ url_for('author_articles') }}">取消</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

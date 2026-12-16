@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}后台登录 · 拾光博客{% endblock %}
+{% block content %}
+<section class="auth-wrap">
+  <div class="auth-card">
+    <p class="eyebrow">BACKSTAGE</p>
+    <h1>登录拾光博客</h1>
+    <p class="lead">博主可以管理文章，管理员可以审核评论。</p>
+    <form method="post" action="{{ url_for('login') }}">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <div class="form-field">
+        <label for="username">用户名</label>
+        <input id="username" name="username" type="text" value="{{ username }}"
+               autocomplete="username" required>
+      </div>
+      <div class="form-field">
+        <label for="password">密码</label>
+        <input id="password" name="password" type="password"
+               autocomplete="current-password" required>
+      </div>
+      <button class="button button-full" type="submit">登录</button>
+    </form>
+    <p class="form-hint">演示账号信息见实验报告；公开仓库中不保存密码。</p>
+  </div>
+</section>
+{% endblock %}

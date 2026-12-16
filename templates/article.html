@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title }} · 拾光博客{% endblock %}
+{% block content %}
+<article class="article-page">
+  <a class="back-link" href="{{ url_for('index') }}">← 返回文章列表</a>
+
+  <header class="article-header">
+    <div class="article-topline">
+      <span class="eyebrow">{{ article.category_name or '未分类' }}</span>
+      <span class="meta">{{ (article.published_at or article.created_at)[:16] }}</span>
+    </div>
+    <h1>{{ article.title }}</h1>
+    <p class="meta">作者：{{ article.author_name }} · 已通过评论 {{ comments|length }} 条</p>
+    <div class="tag-row">
+      {% for tag in tags %}
+        <a class="tag" href="{{ url_for('index', tag=tag) }}">#{{ tag }}</a>
+      {% endfor %}
+    </div>
+  </header>
+
+  <div class="article-body">{{ article.content }}</div>
+
+  <section class="comments-section" id="comments" aria-label="评论区">
+    <div class="section-heading">
+      <h2>评论</h2>
+      <span>{{ comments|length }} 条已通过</span>
+    </div>
+    {% for comment in comments %}
+      <article class="comment">
+        <div class="comment-head">
+          <strong>{{ comment.author_name }}</strong>
+          <span class="meta">{{ comment.created_at[:16] }}</span>
+        </div>
+        <p class="comment-content">{{ comment.content }}</p>
+      </article>
+    {% else %}
+      <p class="muted">还没有已通过的评论，欢迎留下第一条。</p>
+    {% endfor %}
+
+    <div class="comment-form-card">
+      <h3>写下你的评论</h3>
+      <p class="form-hint">评论提交后需管理员审核，通过后才会公开显示。</p>
+      <form method="post" action="{{ url_for('add_comment', article_id=article.id) }}">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+        <div class="form-row two">
+          <div class="form-field">
+            <label for="author_name">昵称</label>
+            <input id="author_name" name="author_name" type="text" maxlength="30"
+                   placeholder="怎么称呼你？" required>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="comment-content">评论内容</label>
+          <textarea id="comment-content" name="content" rows="4" maxlength="1000"
+                    placeholder="分享你的想法……" required></textarea>
+        </div>
+        <button class="button" type="submit">提交评论</button>
+      </form>
+    </div>
+  </section>
+</article>
+{% endblock %}
