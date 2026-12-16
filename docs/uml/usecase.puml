@@ -1,0 +1,56 @@
+@startuml
+!pragma layout smetana
+skinparam dpi 180
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+skinparam usecase {
+  BackgroundColor #FFFDF8
+  BorderColor #B2542D
+  ArrowColor #4F6B5E
+  FontColor #27231D
+}
+skinparam actor {
+  BorderColor #27231D
+  BackgroundColor #FFFDF8
+  FontColor #27231D
+}
+skinparam rectangle {
+  BorderColor #4F6B5E
+  BackgroundColor #F8F1E5
+  FontColor #27231D
+}
+left to right direction
+title 拾光博客系统 - 用例图
+
+actor "访客" as Visitor
+actor "博主" as Author
+actor "管理员" as Admin
+
+rectangle "拾光博客系统" {
+  usecase "浏览文章" as Browse
+  usecase "搜索文章" as Search
+  usecase "提交评论" as PostComment
+  usecase "登录" as Login
+  usecase "管理文章\n（新增/编辑/发布/归档/删除）" as Manage
+  usecase "审核评论" as Moderate
+  usecase "查看待审核评论" as ViewPending
+}
+
+Visitor --> Browse
+Visitor --> Search
+Visitor --> PostComment
+Author --> Login
+Author --> Manage
+Admin --> Login
+Admin --> Moderate
+Moderate .> ViewPending : <<include>>
+Manage .> Login : <<include>>
+Moderate .> Login : <<include>>
+Search .> Browse : <<extend>>
+
+legend right
+  制图：钟木林森（学号 2024214358）
+  实线：参与者与用例的关联
+  虚线：<<include>> / <<extend>> 关系
+endlegend
+@enduml

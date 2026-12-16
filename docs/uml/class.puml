@@ -1,0 +1,84 @@
+@startuml
+!pragma layout smetana
+skinparam dpi 180
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+skinparam class {
+  BackgroundColor #FFFDF8
+  BorderColor #4F6B5E
+  ArrowColor #B2542D
+  FontColor #27231D
+}
+skinparam classAttributeIconSize 0
+title 拾光博客系统 - 类图
+
+abstract class User {
+  - id : int
+  - username : string
+  - passwordHash : string
+  - displayName : string
+  + login() : bool
+  + logout() : void
+}
+
+class Author {
+  + createArticle() : Article
+  + editArticle() : void
+  + changeArticleStatus() : void
+}
+
+class Admin {
+  + moderateComment() : void
+}
+
+class Article {
+  - id : int
+  - title : string
+  - summary : string
+  - content : string
+  - status : string
+  - publishedAt : datetime
+  + publish() : void
+  + archive() : void
+  + restore() : void
+  + softDelete() : void
+}
+
+class Category {
+  - id : int
+  - name : string
+}
+
+class Tag {
+  - id : int
+  - name : string
+}
+
+class Comment {
+  - id : int
+  - authorName : string
+  - content : string
+  - status : string
+  - createdAt : datetime
+  + approve() : void
+  + reject() : void
+}
+
+User <|-- Author
+User <|-- Admin
+Author "1" --> "0..*" Article : 撰写 / 管理
+Category "1" --> "0..*" Article : 归类
+Article "0..*" -- "0..*" Tag : 标记
+Article "1" --> "0..*" Comment : 包含
+Admin ..> Comment : 审核
+
+note right of User
+  实现时使用 users.role 字段区分
+  author 与 admin 两种角色。
+end note
+
+legend right
+  制图：钟木林森（学号 2024214358）
+  关联：一对多、多对多；继承：User <- Author / Admin；依赖：Admin ..> Comment
+endlegend
+@enduml

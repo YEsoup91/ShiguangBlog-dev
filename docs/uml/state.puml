@@ -1,0 +1,45 @@
+@startuml
+!pragma layout smetana
+skinparam dpi 180
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+skinparam state {
+  BackgroundColor #FFFDF8
+  BorderColor #B2542D
+  ArrowColor #4F6B5E
+  FontColor #27231D
+}
+skinparam note {
+  BackgroundColor #F8F1E5
+  BorderColor #D9C8B3
+  FontColor #4A4034
+}
+title 拾光博客系统 - 文章状态图
+
+state "草稿" as Draft
+state "已发布" as Published
+state "已归档" as Archived
+state "已删除" as Deleted
+
+[*] --> Draft : 新建文章
+Draft --> Published : 发布 / 校验通过
+Published --> Archived : 归档
+Archived --> Published : 重新发布
+Draft --> Deleted : 删除
+Published --> Deleted : 删除
+Archived --> Deleted : 删除
+Deleted --> [*]
+
+note right of Published
+  已发布文章可以继续编辑内容，
+  编辑操作不改变状态。
+end note
+note bottom of Deleted
+  软删除：保留数据库记录，
+  公开页面和编辑入口不再展示。
+end note
+legend right
+  制图：钟木林森（学号 2024214358）
+  状态字段：articles.status
+endlegend
+@enduml
