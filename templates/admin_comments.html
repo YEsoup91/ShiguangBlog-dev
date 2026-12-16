@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}评论审核 · 拾光博客{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">MODERATION</p>
+    <h1>评论审核</h1>
+    <p class="lead">待审核评论优先显示。通过后，评论才会出现在文章页面。</p>
+  </div>
+</section>
+
+{% if comments %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>状态</th>
+          <th>评论内容</th>
+          <th>评论者</th>
+          <th>所属文章</th>
+          <th>提交时间</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for comment in comments %}
+          <tr>
+            <td>
+              <span class="badge badge-{{ comment.status }}">
+                {{ COMMENT_STATUS_LABELS.get(comment.status, comment.status) }}
+              </span>
+            </td>
+            <td><div class="table-comment">{{ comment.content }}</div></td>
+            <td>{{ comment.author_name }}</td>
+            <td>{{ comment.article_title }}</td>
+            <td class="nowrap">{{ comment.created_at[:16] }}</td>
+            <td>
+              <div class="action-row compact">
+                {% if comment.status != 'approved' %}
+                  <form class="inline-form" method="post"
+                        action="{{ url_for('admin_comment_status', comment_id=comment.id) }}">
+                    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                    <input type="hidden" name="action" value="approve">
+                    <button class="button button-small" type="submit">通过</button>
+                  </form>
+                {% endif %}
+                {% if comment.status != 'rejected' %}
+                  <form class="inline-form" method="post"
+                        action="{{ url_for('admin_comment_status', comment_id=comment.id) }}">
+                    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                    <input type="hidden" name="action" value="reject">
+                    <button class="button button-small button-danger" type="submit">拒绝</button>
+                  </form>
+                {% endif %}
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <div class="empty-state">
+    <h3>还没有评论</h3>
+    <p>访客提交评论后会显示在这里。</p>
+  </div>
+{% endif %}
+{% endblock %}
