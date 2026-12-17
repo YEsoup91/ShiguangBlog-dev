@@ -49,7 +49,7 @@ Moderate .> Login : <<include>>
 Search .> Browse : <<extend>>
 
 legend right
-  制图：钟木林森（学号 2024214358）
+  制图：钟木林森
   实线：参与者与用例的关联
   虚线：<<include>> / <<extend>> 关系
 endlegend

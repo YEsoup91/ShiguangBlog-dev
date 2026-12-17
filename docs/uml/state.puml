@@ -39,7 +39,7 @@ note bottom of Deleted
   公开页面和编辑入口不再展示。
 end note
 legend right
-  制图：钟木林森（学号 2024214358）
+  制图：钟木林森
   状态字段：articles.status
 endlegend
 @enduml

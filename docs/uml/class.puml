@@ -78,7 +78,7 @@ note right of User
 end note
 
 legend right
-  制图：钟木林森（学号 2024214358）
+  制图：钟木林森
   关联：一对多、多对多；继承：User <- Author / Admin；依赖：Admin ..> Comment
 endlegend
 @enduml
