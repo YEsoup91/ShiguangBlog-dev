@@ -9,7 +9,7 @@
 
 ## 开发进度
 
-- 当前进度：文章管理模块已合并到主分支，准备补充文档与部署验证
+- 当前进度：文章管理模块已合并到主分支，系统已部署到公网并完成核心功能验证
 
 ## 系统简介
 
@@ -111,8 +111,9 @@ python -m venv .venv
 
 ## 部署
 
-- 公网地址：`[部署后填写]`
+- 公网地址：`https://yesoup.pythonanywhere.com`
 - 部署方式：PythonAnywhere 免费 Web 应用，从 GitHub 拉取代码后配置 WSGI 入口并重载
+- Wiki 文档：`https://github.com/YEsoup91/ShiguangBlog-dev/wiki`
 - 数据文件：部署时通过 `BLOG_DB_PATH` 指向代码目录之外的持久化路径
 
 ## 说明
